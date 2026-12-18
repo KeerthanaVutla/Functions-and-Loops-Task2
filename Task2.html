@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Assignments</title>
+
+</head>
+
+<body>
+
+    <h1>JavaScript Assignments</h1>
+
+   
+
+    <div>
+
+        <h2>1. Fibonacci Series Using Recursion</h2>
+
+        <button onclick="fibonacciProgram()">Run Fibonacci</button>
+
+        <p id="fibonacciResult"></p>
+
+    </div>
+
+
+   
+    <div>
+
+        <h2>2. Factorial of a Number</h2>
+
+        <button onclick="factorialProgram()">Run Factorial</button>
+
+        <p id="factorialResult"></p>
+
+    </div>
+
+
+  
+    <div>
+
+        <h2>3. Digital Clock Using setInterval()</h2>
+
+        <h3 id="clock">00:00:00</h3>
+
+        <button onclick="startClock()">Start Clock</button>
+
+        <button onclick="stopClock()">Stop Clock</button>
+
+    </div>
+    
+
+
+   
+
+    <div>
+
+        <h2>4. Factorial Using DOM Manipulation</h2>
+
+        <p>Enter a number:</p>
+
+        <input type="number" id="numberInput">
+
+        <button onclick="calculateFactorial()">
+            Calculate Factorial
+        </button>
+
+        <p id="domResult"></p>
+        <div>
+ <h2>5. Palindrome Using Recursion</h2>
+
+<button onclick="palindromeProgram()">Check Palindrome</button>
+
+<p id="palindromeResult"></p>
+    </div>
+   
+
+    </div>
+
+
+    <script>
+
+       
+        function fib(n) {
+
+            if (n == 0) {
+                return 0;
+            }
+
+            if (n == 1) {
+                return 1;
+            }
+
+            return fib(n - 1) + fib(n - 2);
+
+        }
+
+        function fibonacciProgram() {
+
+            let n = Number(prompt("Enter how many Fibonacci numbers:"));
+
+            if (n < 0 || n > 40 || n % 1 != 0) {
+                document.getElementById("fibonacciResult").innerHTML =
+                    "Enter a valid number.";
+                return;
+            }
+
+            let result = "";
+
+            for (let i = 0; i < n; i++) {
+
+                result = result + fib(i) + " ";
+
+            }
+
+            document.getElementById("fibonacciResult").innerHTML =
+                "Fibonacci Series: " + result;
+
+        }
+
+
+        
+
+        function factorial(n) {
+
+            if (n == 0 || n == 1) {
+                return 1;
+            }
+
+            return n * factorial(n - 1);
+
+        }
+
+        function factorialProgram() {
+
+            let n = Number(prompt("Enter a number:"));
+
+            if (n < 0 || n > 170 || n % 1 != 0) {
+                document.getElementById("factorialResult").innerHTML =
+                    "Enter a valid number.";
+                return;
+            }
+
+            let result = factorial(n);
+
+            document.getElementById("factorialResult").innerHTML =
+                "Factorial of " + n + " is: " + result;
+
+        }
+
+
+       
+
+        let clockInterval;
+
+        function updateClock() {
+
+            let time = new Date();
+
+            let hours = time.getHours();
+            let minutes = time.getMinutes();
+            let seconds = time.getSeconds();
+
+            document.getElementById("clock").innerHTML =
+                hours + ":" + minutes + ":" + seconds;
+
+        }
+
+        function startClock() {
+
+            if (clockInterval) {
+                return;
+            }
+
+            updateClock();
+
+            clockInterval = setInterval(updateClock, 1000);
+
+        }
+
+        function stopClock() {
+
+            clearInterval(clockInterval);
+
+            clockInterval = null;
+
+        }
+
+
+      
+
+        function calculateFactorial() {
+
+            let n = document.getElementById("numberInput").value;
+
+            let result = 1;
+
+            if (n == "" || n < 0 || n % 1 != 0 || n > 170) {
+
+                document.getElementById("domResult").innerHTML =
+                    "Please enter a valid number.";
+
+                return;
+
+            }
+
+            for (let i = 1; i <= n; i++) {
+
+                result = result * i;
+
+            }
+
+            document.getElementById("domResult").innerHTML =
+                "Factorial of " + n + " is: " + result;
+
+
+        }
+
+
+function palindrome(str) {
+
+    if (str.length <= 1) {
+        return true;
+    }
+
+    if (str[0] != str[str.length - 1]) {
+        return false;
+    }
+
+    return palindrome(str.substring(1, str.length - 1));
+
+}
+
+function palindromeProgram() {
+
+    let str = prompt("Enter a string:");
+
+    if (str == null || str == "") {
+        document.getElementById("palindromeResult").innerHTML =
+            "Please enter a string.";
+        return;
+    }
+
+    let result = palindrome(str.toLowerCase());
+
+    if (result == true) {
+
+        document.getElementById("palindromeResult").innerHTML =
+            str + " is a Palindrome.";
+
+    }
+    else {
+
+        document.getElementById("palindromeResult").innerHTML =
+            str + " is Not a Palindrome.";
+
+    }
+
+}
+    </script>
+
+</body>
+
+</html>
